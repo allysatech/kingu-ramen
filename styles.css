@@ -228,6 +228,7 @@ body {
     width: 50vw;
     height: 50vw;
     background: radial-gradient(circle, var(--accent-gold) 0%, transparent 70%);
+    opacity: 0.16;
 }
 .ambient-glow-3 {
     bottom: -10vw;
@@ -5865,9 +5866,9 @@ html {
 
 .hero-mascot-stage {
     position: relative;
-    width: min(100%, clamp(350px, 39vw, 540px));
-    aspect-ratio: 960 / 810;
-    max-height: clamp(310px, 60vh, 520px);
+    width: min(100%, clamp(340px, 37vw, 510px));
+    aspect-ratio: 1620 / 1440;
+    max-height: clamp(300px, 60vh, 490px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -5876,14 +5877,50 @@ html {
     user-select: none;
 }
 
+.hero-mascot-stage::before {
+    content: '';
+    position: absolute;
+    inset: -10% -8%;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse 56% 52% at 50% 50%,
+        rgba(255, 208, 48, 0.14) 0%,
+        rgba(244, 190, 55, 0.04) 54%,
+        transparent 78%
+    );
+    filter: blur(28px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-mascot-stage::after {
+    content: '';
+    position: absolute;
+    left: 16%;
+    right: 16%;
+    bottom: 1%;
+    height: 13%;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.38) 55%,
+        transparent 100%
+    );
+    filter: blur(10px);
+    pointer-events: none;
+    z-index: 1;
+}
+
 .mascot-video-frame {
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
     background: transparent;
-    -webkit-mask-image: radial-gradient(ellipse 49% 49% at 50% 51%, #000 73%, rgba(0, 0, 0, 0.84) 83%, rgba(0, 0, 0, 0.28) 92%, transparent 99%);
-    mask-image: radial-gradient(ellipse 49% 49% at 50% 51%, #000 73%, rgba(0, 0, 0, 0.84) 83%, rgba(0, 0, 0, 0.28) 92%, transparent 99%);
+    z-index: 2;
+    -webkit-mask-image: radial-gradient(ellipse 52% 49% at 50% 50%, #000 84%, rgba(0, 0, 0, 0.88) 91%, rgba(0, 0, 0, 0.30) 97%, transparent 100%);
+    mask-image: radial-gradient(ellipse 52% 49% at 50% 50%, #000 84%, rgba(0, 0, 0, 0.88) 91%, rgba(0, 0, 0, 0.30) 97%, transparent 100%);
 }
 
 .mascot-hero-fallback,
@@ -5932,8 +5969,8 @@ html {
     }
 
     .hero-mascot-stage {
-        width: min(100%, clamp(240px, 37vw, 380px));
-        max-height: clamp(230px, 44vh, 360px);
+        width: min(100%, clamp(240px, 36vw, 360px));
+        max-height: clamp(220px, 44vh, 340px);
     }
 }
 
@@ -5952,16 +5989,16 @@ html {
 
     .hero-mascot-stage {
         order: 2;
-        width: min(86vw, 330px);
-        max-height: 310px;
+        width: min(82vw, 310px);
+        max-height: 290px;
         margin-inline: auto;
     }
 }
 
 @media (max-width: 480px) {
     .hero-mascot-stage {
-        width: min(88vw, 290px);
-        max-height: 265px;
+        width: min(84vw, 275px);
+        max-height: 255px;
     }
 }
 
