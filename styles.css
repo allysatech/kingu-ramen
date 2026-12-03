@@ -6092,6 +6092,542 @@ html.menu-standalone-page {
 }
 
 /* ==========================================================================
+   INTERACTIVE 3D MENU BOOKLET (MODAL & INLINE)
+   ========================================================================== */
+.booklet-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    background: radial-gradient(circle at 50% 45%, rgba(28, 22, 10, 0.92), rgba(6, 6, 5, 0.97));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(10px, 2vw, 24px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.booklet-modal-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.booklet-shell {
+    --flip-sheen: 0;
+    width: 100%;
+    max-width: 1240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 1.8vh, 18px);
+    transform: translateY(14px) scale(0.98);
+    transition: transform 0.35s var(--ease-out-expo);
+}
+
+.booklet-modal-overlay.is-open .booklet-shell,
+#kingu-booklet-inline-mount .booklet-shell {
+    transform: translateY(0) scale(1);
+}
+
+.booklet-topbar {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 14px;
+    background: rgba(14, 13, 9, 0.88);
+    border: 1px solid rgba(255, 208, 48, 0.24);
+    border-radius: var(--radius-full);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.booklet-brand-cluster {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.booklet-brand-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(255, 208, 48, 0.45);
+}
+
+.booklet-brand-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+.booklet-brand-name {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--accent-cream);
+}
+
+.booklet-brand-tag {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--accent-gold);
+}
+
+.booklet-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(6, 6, 5, 0.75);
+    padding: 4px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 208, 48, 0.16);
+}
+
+.booklet-tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: var(--radius-full);
+    transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    white-space: nowrap;
+}
+
+.booklet-tab:hover {
+    color: var(--accent-cream);
+}
+
+.booklet-tab.active {
+    background: var(--gradient-crimson);
+    color: #090806;
+    box-shadow: 0 4px 16px rgba(255, 208, 48, 0.35);
+}
+
+.booklet-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.booklet-zoom-group {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(6, 6, 5, 0.75);
+    border: 1px solid rgba(255, 208, 48, 0.18);
+    border-radius: var(--radius-full);
+    padding: 2px;
+}
+
+.booklet-tool-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--accent-cream);
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    height: 30px;
+    min-width: 30px;
+    padding: 0 9px;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.booklet-tool-btn:hover {
+    background: rgba(255, 208, 48, 0.16);
+    color: var(--accent-gold-light);
+}
+
+.booklet-zoom-readout {
+    min-width: 48px;
+    font-variant-numeric: tabular-nums;
+}
+
+.booklet-pdf-btn {
+    border: 1px solid rgba(255, 208, 48, 0.24);
+    background: rgba(6, 6, 5, 0.75);
+    padding: 0 12px;
+}
+
+.booklet-close-btn {
+    appearance: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 208, 48, 0.35);
+    background: rgba(255, 208, 48, 0.12);
+    color: var(--accent-cream);
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.booklet-close-btn:hover {
+    background: var(--gradient-crimson);
+    color: #090806;
+    transform: rotate(90deg);
+}
+
+.booklet-stage-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 1.8vw, 22px);
+}
+
+.booklet-nav-btn {
+    appearance: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 208, 48, 0.35);
+    background: rgba(14, 13, 9, 0.85);
+    color: var(--accent-gold-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.booklet-nav-btn:hover {
+    background: var(--gradient-crimson);
+    color: #090806;
+    transform: scale(1.07);
+    box-shadow: 0 12px 30px rgba(255, 208, 48, 0.4);
+}
+
+.booklet-stage {
+    position: relative;
+    perspective: 2200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.booklet-viewport {
+    position: relative;
+    width: min(90vw, 1060px, calc((100dvh - 185px) * 1.41414));
+    max-width: 100%;
+    aspect-ratio: 1190.55 / 841.89;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+    outline: none;
+}
+
+#kingu-booklet-inline-mount .booklet-viewport {
+    width: min(88vw, 1020px);
+}
+
+.booklet-viewport.is-dragging {
+    cursor: grabbing;
+}
+
+.booklet-viewport.is-zoomed {
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.booklet-zoom-layer {
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+    transition: transform 0.28s var(--ease-out-expo);
+    transform-style: preserve-3d;
+}
+
+.booklet-viewport.is-dragging .booklet-zoom-layer {
+    transition: none;
+}
+
+.booklet-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.booklet-card.is-dragging {
+    transition: none;
+}
+
+.booklet-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(255, 220, 120, 0.28);
+    box-shadow:
+        0 calc(20px + 20px * var(--flip-sheen)) calc(52px + 34px * var(--flip-sheen)) rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 208, 48, 0.14);
+}
+
+.booklet-face-front {
+    transform: rotateY(0deg) translateZ(1px);
+}
+
+.booklet-face-back {
+    transform: rotateY(180deg) translateZ(1px);
+}
+
+.booklet-page-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.booklet-crease-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.05) 0%,
+        transparent 4%,
+        transparent 48.8%,
+        rgba(0, 0, 0, 0.06) 50%,
+        transparent 51.2%,
+        transparent 96%,
+        rgba(0, 0, 0, 0.05) 100%
+    );
+}
+
+.booklet-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        112deg,
+        rgba(255, 255, 255, 0) 20%,
+        rgba(255, 245, 205, calc(0.26 * var(--flip-sheen))) 48%,
+        rgba(0, 0, 0, calc(0.16 * var(--flip-sheen))) 62%,
+        rgba(0, 0, 0, 0) 80%
+    );
+}
+
+.booklet-corner-peel {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: clamp(36px, 4.5vw, 56px);
+    height: clamp(36px, 4.5vw, 56px);
+    padding: 0;
+    z-index: 4;
+    overflow: hidden;
+}
+
+.booklet-corner-peel .peel-fold {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 212, 64, 0.95) 0%, #f5b81d 46%, rgba(18, 15, 10, 0.35) 50%, transparent 51%);
+    box-shadow: -3px -3px 10px rgba(0, 0, 0, 0.22);
+    border-top-left-radius: 10px;
+    transform-origin: bottom right;
+    transform: scale(0.76);
+    transition: transform 0.28s var(--ease-out-expo);
+}
+
+.booklet-corner-peel:hover .peel-fold {
+    transform: scale(1.02);
+}
+
+.booklet-bottombar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.booklet-mobile-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.booklet-mobile-arrow {
+    display: none;
+    appearance: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 208, 48, 0.35);
+    background: rgba(14, 13, 9, 0.85);
+    color: var(--accent-gold-light);
+    align-items: center;
+    justify-content: center;
+}
+
+.booklet-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.booklet-dot {
+    appearance: none;
+    border: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 0;
+    transition: width 0.25s ease, background 0.25s ease;
+}
+
+.booklet-dot.active {
+    width: 26px;
+    background: var(--accent-gold);
+}
+
+.booklet-counter {
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent-gold-light);
+    font-variant-numeric: tabular-nums;
+}
+
+.booklet-hint {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    text-align: center;
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 900px) {
+    .booklet-brand-meta {
+        display: none;
+    }
+
+    .booklet-tab {
+        font-size: 0.64rem;
+        padding: 6px 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .booklet-topbar {
+        flex-wrap: wrap;
+        border-radius: 16px;
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    .booklet-brand-cluster {
+        display: none;
+    }
+
+    .booklet-tabs {
+        order: 2;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .booklet-tab {
+        flex: 1;
+        text-align: center;
+        font-size: 0.62rem;
+        padding: 6px 8px;
+    }
+
+    .booklet-tools {
+        order: 1;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .booklet-nav-btn {
+        display: none;
+    }
+
+    .booklet-mobile-arrow {
+        display: inline-flex;
+    }
+
+    .booklet-viewport {
+        width: 94vw;
+        max-height: calc(100dvh - 235px);
+    }
+
+    #kingu-booklet-inline-mount .booklet-viewport {
+        width: 94vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .booklet-card {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .booklet-face {
+        transition: opacity 0.2s ease;
+        backface-visibility: visible;
+        -webkit-backface-visibility: visible;
+        transform: none !important;
+    }
+
+    .booklet-card[data-page="0"] .booklet-face-back,
+    .booklet-card[data-page="1"] .booklet-face-front {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .booklet-card[data-page="0"] .booklet-face-front,
+    .booklet-card[data-page="1"] .booklet-face-back {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+/* ==========================================================================
    CUSTOM RAMEN BOWL CURSOR
    ========================================================================== */
 :root {
@@ -6122,7 +6658,14 @@ label,
 .ramen-card,
 .menu-item-row-card,
 .gallery-tile,
-.modal-close-btn {
+.modal-close-btn,
+.booklet-nav-btn,
+.booklet-mobile-arrow,
+.booklet-tab,
+.booklet-tool-btn,
+.booklet-close-btn,
+.booklet-corner-peel,
+.booklet-dot {
     cursor: var(--cursor-ramen-hover) !important;
 }
 
