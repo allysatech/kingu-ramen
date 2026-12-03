@@ -43,6 +43,7 @@ const KINGU_TRANSLATIONS = {
         bestseller_1_tag: "Best Seller #1",
         bestseller_2_tag: "Sitrus Segar",
         bestseller_3_tag: "Szechuan Berapi",
+        bestseller_cta_menu: "View Menu",
         btn_view_details: "Lihat Perincian & Ramuan",
 
         // Full Menu
@@ -276,6 +277,7 @@ const KINGU_TRANSLATIONS = {
         bestseller_1_tag: "Best Seller #1",
         bestseller_2_tag: "Citrus Refreshing",
         bestseller_3_tag: "Fiery Szechuan",
+        bestseller_cta_menu: "View Menu",
         btn_view_details: "View Details & Ingredients",
 
         // Full Menu

@@ -16,7 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Rubik+Mono+One&display=swap" rel="stylesheet">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="styles.css?v=mascot-9.3">
+    <link rel="stylesheet" href="styles.css?v=menu-12.0">
 </head>
 <body>
 
@@ -48,7 +48,7 @@
 
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html#signature" class="nav-link" data-i18n="nav_bestseller">Best Seller</a></li>
-                <li><a href="menu.html" class="nav-link active" data-i18n="nav_menu">Menu</a></li>
+                <li><a href="assets/menu/kingu-ramen-digital-menu.pdf" target="_blank" rel="noopener" class="nav-link active" data-i18n="nav_menu">Menu</a></li>
                 <li><a href="index.html#vip-club" class="nav-link" data-i18n="nav_vip">Be a Kong-panions</a></li>
                 <li><a href="index.html#location" class="nav-link" data-i18n="nav_contact">Hubungi Kami</a></li>
                 <li class="nav-reserve-item">
@@ -82,23 +82,18 @@
                 <h1 class="section-title" data-i18n="menu_title">Menu Kingu Ramen</h1>
             </div>
 
-            <div class="menu-controls">
-                <div class="menu-category-tabs">
-                    <button class="menu-tab active" data-category="all" data-i18n="menu_tab_all">Semua (26)</button>
-                    <button class="menu-tab" data-category="ramen" data-i18n="menu_tab_ramen">Ramen (7)</button>
-                    <button class="menu-tab" data-category="snacks" data-i18n="menu_tab_snacks">Snek & Gyoza (10)</button>
-                    <button class="menu-tab" data-category="rice" data-i18n="menu_tab_rice">Hidangan Nasi (2)</button>
-                    <button class="menu-tab" data-category="drinks" data-i18n="menu_tab_drinks">Teh Buah & Minuman (7)</button>
-                </div>
-
-                <div class="menu-search-box">
-                    <svg class="search-icon-pos" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                    <input type="text" id="menu-search-input" class="menu-search-input" placeholder="Cari hidangan (cth: Gyoza, Yuzu, Truffle)..." data-i18n-placeholder="menu_search_placeholder">
-                </div>
+            <div class="digital-menu-actions">
+                <a href="assets/menu/kingu-ramen-digital-menu.pdf" target="_blank" rel="noopener" class="btn-primary bestseller-view-menu-btn">
+                    <span data-i18n="bestseller_cta_menu">View Menu</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="assets/menu/kingu-ramen-digital-menu.pdf" download="Kingu-Ramen-Digital-Menu.pdf" class="btn-secondary">
+                    <span>Download PDF</span>
+                </a>
             </div>
 
-            <div class="menu-items-grid" id="menu-grid">
-                <!-- Dynamically rendered by app.js -->
+            <div class="digital-menu-embed-wrap">
+                <iframe class="digital-menu-embed" src="assets/menu/kingu-ramen-digital-menu.pdf#view=FitH" title="Kingu Ramen Digital Menu"></iframe>
             </div>
         </div>
     </section>
@@ -207,7 +202,7 @@
                     <h4 class="footer-col-title" data-i18n="footer_quick_links">Pautan Pantas</h4>
                     <ul class="footer-link-list">
                         <li><a href="index.html#signature" data-i18n="nav_bestseller">Best Seller</a></li>
-                        <li><a href="menu.html" data-i18n="nav_menu">Menu</a></li>
+                        <li><a href="assets/menu/kingu-ramen-digital-menu.pdf" target="_blank" rel="noopener" data-i18n="nav_menu">Menu</a></li>
                         <li><a href="index.html#vip-club" data-i18n="nav_vip">Be a Kong-panions</a></li>
                         <li><a href="index.html#location" data-i18n="nav_contact">Hubungi Kami</a></li>
                     </ul>
@@ -245,7 +240,7 @@
     <div class="toast-container" id="toast-container"></div>
 
     <!-- Scripts -->
-    <script src="translations.js?v=mascot-9.1"></script>
-    <script src="app.js?v=mascot-9.1"></script>
+    <script src="translations.js?v=menu-12.0"></script>
+    <script src="app.js?v=menu-12.0"></script>
 </body>
 </html>

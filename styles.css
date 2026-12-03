@@ -1458,6 +1458,21 @@ body {
     align-items: stretch;
 }
 
+.bestseller-cta-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: clamp(22px, 3vh, 36px);
+}
+
+.bestseller-view-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
 .ramen-card {
     position: relative;
     background: var(--bg-card);
@@ -6036,6 +6051,44 @@ html.menu-standalone-page {
     overflow: visible !important;
     max-height: none !important;
     margin-top: 8px;
+}
+
+@media (max-height: 820px) and (min-width: 769px) {
+    .bestseller-cta-wrap {
+        margin-top: clamp(14px, 2vh, 22px);
+    }
+}
+
+@media (max-width: 768px) {
+    .bestseller-cta-wrap {
+        margin-top: 20px;
+    }
+}
+
+.digital-menu-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin: 18px 0 28px;
+}
+
+.digital-menu-embed-wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-gold);
+    background: #14120c;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.digital-menu-embed {
+    display: block;
+    width: 100%;
+    height: clamp(560px, 78vh, 920px);
+    border: 0;
 }
 
 /* ==========================================================================

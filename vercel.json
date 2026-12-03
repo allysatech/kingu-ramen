@@ -8,5 +8,14 @@
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
     { "source": "/menu", "destination": "/menu.html" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/menu/(.*)\\.pdf",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"Kingu-Ramen-Digital-Menu.pdf\"" }
+      ]
+    }
   ]
 }
