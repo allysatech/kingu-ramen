@@ -5848,13 +5848,13 @@ html {
 }
 
 /* ==========================================================================
-   KINGU MASCOT HERO STAGE & RIG (15-PART RASTER CUTOUT RIG + GSAP)
+   KINGU MASCOT 3D VIDEO STAGE (Hero Right Side, Seamless Edge Blending)
    ========================================================================== */
 .hero-wrapper {
-    grid-template-columns: minmax(0, 1.24fr) minmax(260px, 0.76fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
     justify-items: center;
     align-items: center;
-    gap: clamp(16px, 2.6vw, 40px);
+    gap: clamp(16px, 2.4vw, 36px);
 }
 
 @media (min-width: 1025px) {
@@ -5865,9 +5865,9 @@ html {
 
 .hero-mascot-stage {
     position: relative;
-    width: min(100%, clamp(260px, 31vw, 390px));
-    aspect-ratio: 320 / 290;
-    max-height: clamp(235px, 46vh, 355px);
+    width: min(100%, clamp(350px, 39vw, 540px));
+    aspect-ratio: 960 / 810;
+    max-height: clamp(310px, 60vh, 520px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -5876,87 +5876,74 @@ html {
     user-select: none;
 }
 
-.mascot-stage-glow {
-    position: absolute;
-    inset: 6% 8%;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        rgba(255, 208, 48, 0.28) 0%,
-        rgba(244, 190, 55, 0.14) 46%,
-        transparent 72%
-    );
-    filter: blur(34px);
-    pointer-events: none;
-    z-index: 0;
-}
-
-/* Clips ONLY the right entrance edge (0px) so the 0–1.5s peek enters from
-   the right border of the illustration area while top/left/bottom have generous
-   room so hops and waves are never clipped in the final pose. */
-.mascot-entrance-clip {
+.mascot-video-frame {
     position: relative;
     width: 100%;
     height: 100%;
-    z-index: 2;
-    clip-path: inset(-64px 0px -28px -64px);
+    overflow: hidden;
+    background: transparent;
+    -webkit-mask-image: radial-gradient(ellipse 49% 49% at 50% 51%, #000 73%, rgba(0, 0, 0, 0.84) 83%, rgba(0, 0, 0, 0.28) 92%, transparent 99%);
+    mask-image: radial-gradient(ellipse 49% 49% at 50% 51%, #000 73%, rgba(0, 0, 0, 0.84) 83%, rgba(0, 0, 0, 0.28) 92%, transparent 99%);
 }
 
-.mascot-rig-viewport {
+.mascot-hero-fallback,
+.mascot-hero-video {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 320px;
-    height: 290px;
-    transform: translate(-50%, -50%) scale(var(--mascot-scale, 1));
-    transform-origin: 50% 50%;
-    opacity: 0;
-    transition: opacity 0.15s ease;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
     pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
-.mascot-rig-viewport.is-ready {
+.mascot-hero-video {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.hero-mascot-stage.is-playing .mascot-hero-video {
     opacity: 1;
 }
 
-.mascot-root,
-.mascot-settle-pivot,
-.mascot-roll-group,
-.mascot-torso-rig,
-.mascot-head-rig,
-.mascot-arms-layer {
-    position: absolute;
-    left: 0;
-    top: 0;
-    pointer-events: none;
-    will-change: transform;
+.hero-mascot-stage.is-static-fallback .mascot-hero-video {
+    display: none;
 }
 
-.mascot-part {
-    position: absolute;
-    display: block;
-    max-width: none !important;
-    max-height: none !important;
-    user-select: none;
-    -webkit-user-drag: none;
-    pointer-events: none;
-    will-change: transform, opacity;
+.mascot-hero-video::-webkit-media-controls,
+.mascot-hero-video::-webkit-media-controls-enclosure {
+    display: none !important;
 }
 
-.mascot-eye-socket {
-    position: absolute;
-    border-radius: 50%;
-    overflow: hidden;
-    pointer-events: none;
-    /* Safari/WebKit border-radius overflow clipping fix for transformed children */
-    -webkit-mask-image: -webkit-radial-gradient(white, black);
-    transform: translateZ(0);
-}
-
-@media (max-width: 1024px) {
+/* Tablet (769px – 1024px): Proportional side-by-side without overlapping text or nav */
+@media (min-width: 769px) and (max-width: 1024px) {
     .hero-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(240px, 0.88fr);
+        gap: clamp(14px, 2vw, 24px);
+        align-items: center;
+        justify-items: center;
+    }
+
+    .hero-wordmark {
+        font-size: min(7.4vw, 13vh, 5.2rem);
+    }
+
+    .hero-mascot-stage {
+        width: min(100%, clamp(240px, 37vw, 380px));
+        max-height: clamp(230px, 44vh, 360px);
+    }
+}
+
+/* Mobile (<= 768px): Stack hero content above centered mascot */
+@media (max-width: 768px) {
+    .hero-wrapper {
+        display: grid;
         grid-template-columns: 1fr;
-        gap: clamp(12px, 2.2vh, 22px);
+        gap: clamp(14px, 2.4vh, 24px);
+        justify-items: center;
     }
 
     .hero-content {
@@ -5965,16 +5952,22 @@ html {
 
     .hero-mascot-stage {
         order: 2;
-        width: clamp(210px, 48vw, 290px);
-        max-height: clamp(190px, 34vh, 265px);
+        width: min(86vw, 330px);
+        max-height: 310px;
         margin-inline: auto;
     }
 }
 
 @media (max-width: 480px) {
     .hero-mascot-stage {
-        width: clamp(195px, 56vw, 245px);
-        max-height: 225px;
+        width: min(88vw, 290px);
+        max-height: 265px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot-hero-video {
+        display: none !important;
     }
 }
 
