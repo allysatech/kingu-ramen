@@ -6007,5 +6007,40 @@ html.menu-standalone-page {
     margin-top: 8px;
 }
 
+/* ==========================================================================
+   CUSTOM RAMEN BOWL CURSOR
+   ========================================================================== */
+:root {
+    --cursor-ramen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='26.5' rx='7' ry='2' fill='%23070504' fill-opacity='0.45'/%3E%3Cpath d='M13.5 14L27.5 3.5' stroke='%23f5d08a' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M17 15L29 6.5' stroke='%23d9a44b' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M7 13L11.5 6.5L16.5 9.5L12 15Z' fill='%231e2b22' stroke='%23070504' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M5 15.5C5 22.8 9.8 26.8 16 26.8C22.2 26.8 27 22.8 27 15.5Z' fill='%23c81e2a' stroke='%23f5a623' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M9.5 25C11.2 26.4 13.4 27.1 16 27.1C18.6 27.1 20.8 26.4 22.5 25Z' fill='%238b131c' stroke='%23f5a623' stroke-width='1.1'/%3E%3Cellipse cx='16' cy='15.5' rx='11.2' ry='4.2' fill='%237a2e16' stroke='%23f5a623' stroke-width='1.5'/%3E%3Cpath d='M8.5 15.8C10.5 13.5 14 13.2 16.5 14.5C19 15.8 21.8 14 23.5 15.6' fill='none' stroke='%23fbd36b' stroke-width='2.1' stroke-linecap='round'/%3E%3Cpath d='M10 17.5C12.8 16 15.5 17.6 18.5 16.3C20.5 15.4 22 16.8 22.5 17.2' fill='none' stroke='%23fbd36b' stroke-width='1.7' stroke-linecap='round'/%3E%3Cellipse cx='20.8' cy='14.2' rx='3.1' ry='2.3' fill='%23fff7e8' stroke='%23d99220' stroke-width='0.8'/%3E%3Ccircle cx='20.8' cy='14.3' r='1.35' fill='%23f5a623'/%3E%3Ccircle cx='12.5' cy='14.4' r='1.1' fill='%235cd68d'/%3E%3Ccircle cx='15.2' cy='13.5' r='0.9' fill='%235cd68d'/%3E%3C/svg%3E") 16 16, auto;
+    --cursor-ramen-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='27' rx='7.5' ry='2' fill='%23070504' fill-opacity='0.5'/%3E%3Cpath d='M11 7C10.2 5.2 11.8 4 11 2.2' fill='none' stroke='%23fbf5e8' stroke-width='1.3' stroke-linecap='round' opacity='0.9'/%3E%3Cpath d='M15 6C14.2 4.2 15.8 3 15 1.2' fill='none' stroke='%23f5a623' stroke-width='1.3' stroke-linecap='round' opacity='0.9'/%3E%3Cpath d='M14.5 16.5V8.5M16.5 16.5V8.2M18.5 16.8V8.8' fill='none' stroke='%23fbd36b' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M13.5 9.2L28.5 2.5' stroke='%23fbf5e8' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M16.5 10.5L29.5 5.2' stroke='%23f5a623' stroke-width='2' stroke-linecap='round'/%3E%3Cg transform='rotate%28-6 16 19%29'%3E%3Cpath d='M7 14L11.5 7.5L16.5 10.5L12 16Z' fill='%231e2b22' stroke='%23070504' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M5 16.5C5 23.8 9.8 27.5 16 27.5C22.2 27.5 27 23.8 27 16.5Z' fill='%23e12b36' stroke='%23fbf5e8' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M9.5 25.8C11.2 27.2 13.4 27.9 16 27.9C18.6 27.9 20.8 27.2 22.5 25.8Z' fill='%238b131c' stroke='%23f5a623' stroke-width='1.1'/%3E%3Cellipse cx='16' cy='16.5' rx='11.2' ry='4.2' fill='%237a2e16' stroke='%23fbf5e8' stroke-width='1.5'/%3E%3Cpath d='M8.5 16.8C10.5 14.5 14 14.2 16.5 15.5C19 16.8 21.8 15 23.5 16.6' fill='none' stroke='%23fbd36b' stroke-width='2.1' stroke-linecap='round'/%3E%3Cellipse cx='20.8' cy='15.2' rx='3.1' ry='2.3' fill='%23fff7e8' stroke='%23d99220' stroke-width='0.8'/%3E%3Ccircle cx='20.8' cy='15.3' r='1.35' fill='%23f5a623'/%3E%3Ccircle cx='12.5' cy='15.4' r='1.1' fill='%235cd68d'/%3E%3C/g%3E%3C/svg%3E") 16 16, pointer;
+}
+
+html,
+body {
+    cursor: var(--cursor-ramen);
+}
+
+a,
+button,
+[role="button"],
+input[type="submit"],
+select,
+label,
+.nav-link,
+.btn-primary,
+.btn-secondary,
+.btn-nav-action,
+.menu-tab,
+.lang-btn,
+.viewport-dot,
+.faq-question,
+.zone-choice-card,
+.ramen-card,
+.menu-item-row-card,
+.gallery-tile,
+.modal-close-btn {
+    cursor: var(--cursor-ramen-hover) !important;
+}
+
 
 
