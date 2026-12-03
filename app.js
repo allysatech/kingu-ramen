@@ -329,7 +329,6 @@ class KinguApp {
 
     init() {
         this.initCustomCursor();
-        this.initCardTiltEffects();
         this.initScrollProgressBar();
         this.initScrollChrome();
         this.initRevealOnScroll();
@@ -343,13 +342,13 @@ class KinguApp {
         this.initHeroWordmark();
     }
 
-    /* 8-second Hero Wordmark Intro Dance -> Idle + Hover */
+    /* Quick Hero Wordmark Entrance -> Idle + Hover */
     initHeroWordmark() {
         const wordmark = document.querySelector('.hero-wordmark');
         if (!wordmark) return;
         const settleTimer = setTimeout(() => {
             wordmark.classList.add('is-idle');
-        }, 8450);
+        }, 1100);
         wordmark.addEventListener('mouseenter', () => {
             clearTimeout(settleTimer);
             wordmark.classList.add('is-idle');
@@ -1098,56 +1097,6 @@ Sila sahkan ketersediaan meja kami. Terima kasih!`;
                     if (window.kinguSound) window.kinguSound.playClick();
                 }
             });
-        });
-
-        // Keyboard arrow navigation between 1-viewport slides
-        window.addEventListener('keydown', (e) => {
-            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-            if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') return;
-            // Slide-by-slide jumps only in desktop slide mode; on phone/tablet the
-            // page scrolls naturally (see "Natural-flow mode" in styles.css).
-            const isSlideMode = getComputedStyle(document.documentElement).scrollSnapType !== 'none';
-            if (!isSlideMode) return;
-
-            if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-                const viewportCenter = window.scrollY + window.innerHeight / 2;
-                let currentIndex = 0;
-                let minDistance = Infinity;
-
-                slideSections.forEach((section, idx) => {
-                    const rect = section.getBoundingClientRect();
-                    const sectionCenter = window.scrollY + rect.top + rect.height / 2;
-                    const dist = Math.abs(viewportCenter - sectionCenter);
-                    if (dist < minDistance) {
-                        minDistance = dist;
-                        currentIndex = idx;
-                    }
-                });
-
-                if (currentIndex < slideSections.length - 1) {
-                    e.preventDefault();
-                    slideSections[currentIndex + 1].scrollIntoView({ behavior: 'smooth' });
-                }
-            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-                const viewportCenter = window.scrollY + window.innerHeight / 2;
-                let currentIndex = 0;
-                let minDistance = Infinity;
-
-                slideSections.forEach((section, idx) => {
-                    const rect = section.getBoundingClientRect();
-                    const sectionCenter = window.scrollY + rect.top + rect.height / 2;
-                    const dist = Math.abs(viewportCenter - sectionCenter);
-                    if (dist < minDistance) {
-                        minDistance = dist;
-                        currentIndex = idx;
-                    }
-                });
-
-                if (currentIndex > 0) {
-                    e.preventDefault();
-                    slideSections[currentIndex - 1].scrollIntoView({ behavior: 'smooth' });
-                }
-            }
         });
     }
 }

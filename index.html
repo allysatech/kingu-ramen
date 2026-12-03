@@ -52,38 +52,15 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Rubik+Mono+One&display=swap" rel="stylesheet">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="styles.css?v=booklet-13.0">
+    <link rel="stylesheet" href="styles.css?v=clean-14.0">
 
 </head>
 <body>
-
-    <!-- Reading Progress Bar -->
-    <div id="scroll-progress-bar"></div>
-
-    <!-- Floating Vertical Slide Navigation Dots (1-Viewport Indicators) -->
-    <nav class="viewport-dots-nav" id="viewport-dots-nav" aria-label="Navigasi Slaid Halaman">
-        <a href="#hero" class="viewport-dot active" data-target="hero" title="Utama" data-i18n-title="dot_hero"><span class="dot-text" data-i18n="dot_hero">Utama</span></a>
-        <a href="#signature" class="viewport-dot" data-target="signature" title="Best Seller" data-i18n-title="dot_signature"><span class="dot-text" data-i18n="dot_signature">Best Seller</span></a>
-        <a href="#experience" class="viewport-dot" data-target="experience" title="Outlet" data-i18n-title="dot_experience"><span class="dot-text" data-i18n="dot_experience">Outlet</span></a>
-        <a href="#vip-club" class="viewport-dot" data-target="vip-club" title="VIP Pas" data-i18n-title="dot_vip"><span class="dot-text" data-i18n="dot_vip">VIP Pas</span></a>
-        <a href="#reviews" class="viewport-dot" data-target="reviews" title="Ulasan" data-i18n-title="dot_reviews"><span class="dot-text" data-i18n="dot_reviews">Ulasan</span></a>
-        <a href="#faq" class="viewport-dot" data-target="faq" title="FAQ" data-i18n-title="dot_faq"><span class="dot-text" data-i18n="dot_faq">FAQ</span></a>
-        <a href="#location" class="viewport-dot" data-target="location" title="Lokasi" data-i18n-title="dot_location"><span class="dot-text" data-i18n="dot_location">Lokasi</span></a>
-    </nav>
-
-
-    <!-- Golden Ember Particle Canvas -->
-    <canvas id="ember-canvas"></canvas>
 
     <!-- Ambient Glow Pools -->
     <div class="ambient-glow ambient-glow-1"></div>
     <div class="ambient-glow ambient-glow-2"></div>
     <div class="ambient-glow ambient-glow-3"></div>
-    <div class="bg-asanoha-pattern"></div>
-
-    <!-- Japanese Kanji Watermark -->
-    <div class="kanji-bg-watermark" style="top: 15%; right: 4%;">キングラーメン</div>
-    <div class="kanji-bg-watermark" style="top: 55%; left: 2%;">極上拉麺</div>
 
     <!-- ==========================================================================
        HEADER NAVIGATION (Glassmorphism Island)
@@ -130,7 +107,6 @@
         <div class="hero-wrapper">
             <!-- Typography & Story -->
             <div class="hero-content">
-                <div class="hero-jp-sub">キングラーメン • 一期一会</div>
                 <p class="hero-eyebrow" data-i18n="hero_eyebrow">Built with our community • By Kingu Kongu</p>
 
                 <!-- Chunky wordmark title -->
@@ -306,7 +282,6 @@
                 </div>
 
                 <div class="vip-pass-ticket" id="vip-ticket-preview">
-                    <div class="ticket-foil-sheen"></div>
                     <div class="ticket-header">
                         <div style="display: flex; align-items: center; gap: 8px;">
                             <img src="assets/images/kingu_logo_full.png" alt="Kingu Ramen" class="ticket-logo-full">
@@ -459,12 +434,22 @@
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                         </div>
                         <div class="info-text-details">
-                            <h4 data-i18n="loc_address_label">Alamat Rasmi</h4>
+                            <h4 data-i18n="loc_address_label">Alamat</h4>
                             <p>
                                 Lot G-07, Ground Floor, The Campus Ampang,<br>
                                 Batu 5, Jalan Kerja Air Lama, Ukay Heights,<br>
                                 68000 Ampang, Selangor
                             </p>
+                        </div>
+                    </div>
+
+                    <div class="info-item-block">
+                        <div class="info-icon-disc">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div class="info-text-details">
+                            <h4 data-i18n="loc_hours_label">Waktu Operasi</h4>
+                            <p data-i18n="loc_hours_val">Setiap Hari · 11:30 AM – 10:00 PM (Pesanan akhir 9:30 PM)</p>
                         </div>
                     </div>
 
@@ -705,9 +690,9 @@
     <div class="toast-container" id="toast-container"></div>
 
     <!-- Scripts -->
-    <script src="translations.js?v=booklet-13.0"></script>
-    <script src="app.js?v=booklet-13.0"></script>
-    <script src="menu-booklet.js?v=booklet-13.0"></script>
-    <script src="mascot-hero.js?v=booklet-13.0"></script>
+    <script src="translations.js?v=clean-14.0"></script>
+    <script src="app.js?v=clean-14.0"></script>
+    <script src="menu-booklet.js?v=clean-14.0"></script>
+    <script src="mascot-hero.js?v=clean-14.0"></script>
 </body>
 </html>
