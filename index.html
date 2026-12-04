@@ -77,10 +77,6 @@
                 <li><a href="menu.html" data-menu-booklet="open" class="nav-link" data-i18n="nav_menu">Menu</a></li>
                 <li><a href="#vip-club" class="nav-link" data-i18n="nav_vip">Be a Kong-panions</a></li>
                 <li><a href="#location" class="nav-link" data-i18n="nav_contact">Hubungi Kami</a></li>
-                <!-- Table Reservation (opens modal) -->
-                <li class="nav-reserve-item">
-                    <a href="#reservation" class="nav-link nav-link-reserve" id="btn-reserve-nav" role="button" data-i18n="nav_reserve">Tempah Meja</a>
-                </li>
             </ul>
 
             <div class="nav-actions">
@@ -386,7 +382,7 @@
                         <span class="faq-chevron">▼</span>
                     </div>
                     <div class="faq-answer" data-i18n="faq_a2">
-                        Kami menerima kedua-dua walk-in dan tempahan meja awal. Pada waktu puncak makan malam (7:00 PM - 9:00 PM) dan hujung minggu, kami mengesyorkan anda membuat tempahan meja awal melalui butang "Tempah Meja" untuk memastikan tempat duduk anda disediakan.
+                        Kami mengalu-alukan pelanggan walk-in setiap hari! Untuk kumpulan besar pada waktu puncak makan malam (7:00 PM – 9:00 PM) atau hujung minggu, anda boleh WhatsApp kami terus di 018-287 5277.
                     </div>
                 </div>
 
@@ -485,89 +481,6 @@
             </div>
         </div>
     </section>
-
-    <!-- ==========================================================================
-       TABLE RESERVATION MODAL
-       ========================================================================== -->
-    <div class="reservation-modal-overlay" id="reservation-modal-overlay">
-        <div class="reservation-card-box">
-            <button type="button" class="modal-close-btn" id="reservation-modal-close" onclick="window.kinguApp.closeReservationModal()">✕</button>
-            <div style="text-align: center; margin-bottom: 24px;">
-                <span class="section-eyebrow" style="color: var(--accent-gold);" data-i18n="vip_status_member">Tempahan Meja VIP</span>
-                <h3 style="font-family: var(--font-heading); font-size: 2rem; color: #fff;" data-i18n="res_modal_title">Tempah Meja di Kingu Ramen</h3>
-                <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 6px;" data-i18n="res_modal_desc">
-                    Nikmati hidangan ramen panas di The Campus Ampang tanpa perlu beratur panjang.
-                </p>
-            </div>
-
-            <form id="table-reservation-form" class="reservation-form">
-                <!-- Zone Selection -->
-                <div class="form-group-wrap">
-                    <label class="form-label" data-i18n="res_label_zone">Pilih Zon Duduk Kegemaran:</label>
-                    <div class="zone-selector-grid">
-                        <div class="zone-choice-card active" data-zone="Kaunter Chef Izakaya">
-                            <h5 data-i18n="res_zone_chef">Kaunter Chef</h5>
-                            <p data-i18n="res_zone_chef_sub">Melihat ramen dimasak</p>
-                        </div>
-                        <div class="zone-choice-card" data-zone="Meja Ruang Dalam (Cozy Booth)">
-                            <h5 data-i18n="res_zone_booth">Cozy Booth</h5>
-                            <p data-i18n="res_zone_booth_sub">Selesa & berhawa dingin</p>
-                        </div>
-                        <div class="zone-choice-card" data-zone="Patio Luar The Campus">
-                            <h5 data-i18n="res_zone_patio">Patio Luar</h5>
-                            <p data-i18n="res_zone_patio_sub">Angin malam santai</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                    <div class="form-group-wrap">
-                        <label class="form-label" data-i18n="res_label_name">Nama Penuh:</label>
-                        <input type="text" id="res-name" class="form-input" placeholder="Nama anda" data-i18n-placeholder="res_placeholder_name" required>
-                    </div>
-                    <div class="form-group-wrap">
-                        <label class="form-label" data-i18n="res_label_phone">Nombor Telefon / WhatsApp:</label>
-                        <input type="tel" id="res-phone" class="form-input" placeholder="01X-XXXXXXX" data-i18n-placeholder="res_placeholder_phone" required>
-                    </div>
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
-                    <div class="form-group-wrap">
-                        <label class="form-label" data-i18n="res_label_date">Tarikh:</label>
-                        <input type="date" id="res-date" class="form-input" required>
-                    </div>
-                    <div class="form-group-wrap">
-                        <label class="form-label" data-i18n="res_label_time">Waktu Makan:</label>
-                        <select id="res-time" class="form-select" required>
-                            <option value="12:00 PM" data-i18n="res_time_lunch_1">12:00 PM (Makan Tengahari)</option>
-                            <option value="01:30 PM" data-i18n="res_time_lunch_2">01:30 PM (Makan Tengahari)</option>
-                            <option value="06:30 PM" data-i18n="res_time_dinner_1">06:30 PM (Makan Malam)</option>
-                            <option value="07:30 PM" selected data-i18n="res_time_dinner_2">07:30 PM (Puncak Malam)</option>
-                            <option value="08:45 PM" data-i18n="res_time_dinner_3">08:45 PM (Makan Malam)</option>
-                        </select>
-                    </div>
-                    <div class="form-group-wrap">
-                        <label class="form-label" data-i18n="res_label_pax">Bilangan Pax:</label>
-                        <select id="res-pax" class="form-select">
-                            <option value="1-2" data-i18n="res_pax_12">1 - 2 Orang</option>
-                            <option value="3-4" selected data-i18n="res_pax_34">3 - 4 Orang</option>
-                            <option value="5-6" data-i18n="res_pax_56">5 - 6 Orang</option>
-                            <option value="7+" data-i18n="res_pax_7plus">7+ Orang (Keluarga)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group-wrap">
-                    <label class="form-label" data-i18n="res_label_notes">Nota Khas (Contoh: Baby chair, sambutan hari lahir):</label>
-                    <input type="text" id="res-notes" class="form-input" placeholder="Tinggalkan pesanan ringkas jika ada..." data-i18n-placeholder="res_placeholder_notes">
-                </div>
-
-                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
-                    <span data-i18n="res_btn_submit">Hantar Tempahan ke WhatsApp Rasmi</span>
-                </button>
-            </form>
-        </div>
-    </div>
 
     <!-- ==========================================================================
        FOOTER
@@ -690,7 +603,7 @@
     <div class="toast-container" id="toast-container"></div>
 
     <!-- Scripts -->
-    <script src="translations.js?v=clean-14.0"></script>
+    <script src="translations.js?v=clean-14.1"></script>
     <script src="app.js?v=clean-14.0"></script>
     <script src="menu-booklet.js?v=clean-14.0"></script>
     <script src="mascot-hero.js?v=clean-14.0"></script>
