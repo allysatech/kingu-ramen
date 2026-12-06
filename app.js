@@ -342,13 +342,13 @@ class KinguApp {
         this.initHeroWordmark();
     }
 
-    /* Quick Hero Wordmark Entrance -> Idle + Hover */
+    /* 8-second Hero Wordmark Intro Dance -> Idle + Hover */
     initHeroWordmark() {
         const wordmark = document.querySelector('.hero-wordmark');
         if (!wordmark) return;
         const settleTimer = setTimeout(() => {
             wordmark.classList.add('is-idle');
-        }, 1100);
+        }, 8450);
         wordmark.addEventListener('mouseenter', () => {
             clearTimeout(settleTimer);
             wordmark.classList.add('is-idle');

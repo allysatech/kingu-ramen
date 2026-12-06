@@ -4671,21 +4671,21 @@ body {
     display: inline-block;
     transform-origin: 50% 85%;
     filter: drop-shadow(0 5px 0 rgba(184, 132, 10, 0.55)) drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55));
-    animation: wmPop 0.65s var(--ease-out-expo) backwards;
+    animation: wmPop 8s ease-in-out backwards;
     transition: transform 0.35s var(--ease-out-expo);
 }
 
 /* Playful bounce — each letter slightly tilted & offset like the reference */
-.wordmark-line:nth-child(1) .wm-l:nth-child(1) { --r: -6deg; --y: 0.04em;  animation-delay: 0.04s; }
-.wordmark-line:nth-child(1) .wm-l:nth-child(2) { --r: 3deg;  --y: -0.03em; animation-delay: 0.08s; }
-.wordmark-line:nth-child(1) .wm-l:nth-child(3) { --r: -2deg; --y: 0.02em;  animation-delay: 0.12s; }
-.wordmark-line:nth-child(1) .wm-l:nth-child(4) { --r: 4deg;  --y: -0.04em; animation-delay: 0.16s; }
-.wordmark-line:nth-child(1) .wm-l:nth-child(5) { --r: -3deg; --y: 0.03em;  animation-delay: 0.20s; }
-.wordmark-line:nth-child(2) .wm-l:nth-child(1) { --r: 4deg;  --y: -0.02em; animation-delay: 0.18s; }
-.wordmark-line:nth-child(2) .wm-l:nth-child(2) { --r: -4deg; --y: 0.04em;  animation-delay: 0.22s; }
-.wordmark-line:nth-child(2) .wm-l:nth-child(3) { --r: 2deg;  --y: -0.03em; animation-delay: 0.26s; }
-.wordmark-line:nth-child(2) .wm-l:nth-child(4) { --r: -3deg; --y: 0.02em;  animation-delay: 0.30s; }
-.wordmark-line:nth-child(2) .wm-l:nth-child(5) { --r: 6deg;  --y: 0.05em;  animation-delay: 0.34s; }
+.wordmark-line:nth-child(1) .wm-l:nth-child(1) { --r: -6deg; --y: 0.04em;  animation-delay: 0.05s; }
+.wordmark-line:nth-child(1) .wm-l:nth-child(2) { --r: 3deg;  --y: -0.03em; animation-delay: 0.10s; }
+.wordmark-line:nth-child(1) .wm-l:nth-child(3) { --r: -2deg; --y: 0.02em;  animation-delay: 0.15s; }
+.wordmark-line:nth-child(1) .wm-l:nth-child(4) { --r: 4deg;  --y: -0.04em; animation-delay: 0.20s; }
+.wordmark-line:nth-child(1) .wm-l:nth-child(5) { --r: -3deg; --y: 0.03em;  animation-delay: 0.25s; }
+.wordmark-line:nth-child(2) .wm-l:nth-child(1) { --r: 4deg;  --y: -0.02em; animation-delay: 0.20s; }
+.wordmark-line:nth-child(2) .wm-l:nth-child(2) { --r: -4deg; --y: 0.04em;  animation-delay: 0.25s; }
+.wordmark-line:nth-child(2) .wm-l:nth-child(3) { --r: 2deg;  --y: -0.03em; animation-delay: 0.30s; }
+.wordmark-line:nth-child(2) .wm-l:nth-child(4) { --r: -3deg; --y: 0.02em;  animation-delay: 0.35s; }
+.wordmark-line:nth-child(2) .wm-l:nth-child(5) { --r: 6deg;  --y: 0.05em;  animation-delay: 0.40s; }
 
 .wm-l {
     transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
@@ -4712,7 +4712,15 @@ body {
 }
 
 @keyframes wmPop {
-    0%   { opacity: 0; transform: translateY(14px) rotate(0deg) scale(0.94); }
+    0%   { opacity: 0; transform: translateY(0.5em) rotate(0deg) scale(0.6); }
+    8%   { opacity: 1; transform: translateY(calc(var(--y, 0) - 0.06em)) rotate(var(--r, 0deg)) scale(1.05); }
+    18%  { opacity: 1; transform: translateY(calc(var(--y, 0) * -1.6)) rotate(calc(var(--r, 0deg) * -1.4)) scale(1.03); }
+    30%  { opacity: 1; transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)) scale(1); }
+    42%  { opacity: 1; transform: translateY(calc(var(--y, 0) * -1.6)) rotate(calc(var(--r, 0deg) * -1.4)) scale(1.03); }
+    55%  { opacity: 1; transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)) scale(1); }
+    68%  { opacity: 1; transform: translateY(calc(var(--y, 0) * -1.6)) rotate(calc(var(--r, 0deg) * -1.4)) scale(1.02); }
+    80%  { opacity: 1; transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)) scale(1); }
+    90%  { opacity: 1; transform: translateY(calc(var(--y, 0) * -1.25)) rotate(calc(var(--r, 0deg) * -1.15)) scale(1.01); }
     100% { opacity: 1; transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)) scale(1); }
 }
 
