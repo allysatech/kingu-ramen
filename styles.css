@@ -5888,7 +5888,7 @@ html {
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 3;
+    z-index: auto;
     flex-shrink: 0;
     user-select: none;
 }
@@ -5896,15 +5896,15 @@ html {
 .hero-mascot-stage::before {
     content: '';
     position: absolute;
-    inset: -10% -8%;
+    inset: -18% -16%;
     border-radius: 50%;
     background: radial-gradient(
-        ellipse 56% 52% at 50% 50%,
-        rgba(255, 208, 48, 0.14) 0%,
-        rgba(244, 190, 55, 0.04) 54%,
-        transparent 78%
+        ellipse 52% 50% at 50% 50%,
+        rgba(255, 208, 48, 0.11) 0%,
+        rgba(244, 190, 55, 0.04) 48%,
+        transparent 74%
     );
-    filter: blur(28px);
+    filter: blur(44px);
     pointer-events: none;
     z-index: 0;
 }
@@ -5912,16 +5912,15 @@ html {
 .hero-mascot-stage::after {
     content: '';
     position: absolute;
-    left: 16%;
-    right: 16%;
-    bottom: 1%;
-    height: 13%;
+    left: 24%;
+    right: 24%;
+    bottom: 2%;
+    height: 9%;
     border-radius: 50%;
     background: radial-gradient(
         ellipse at center,
-        rgba(0, 0, 0, 0.85) 0%,
-        rgba(0, 0, 0, 0.38) 55%,
-        transparent 100%
+        rgba(0, 0, 0, 0.72) 0%,
+        transparent 72%
     );
     filter: blur(10px);
     pointer-events: none;
@@ -5934,9 +5933,10 @@ html {
     height: 100%;
     overflow: hidden;
     background: transparent;
+    mix-blend-mode: lighten;
     z-index: 2;
-    -webkit-mask-image: radial-gradient(ellipse 52% 49% at 50% 50%, #000 84%, rgba(0, 0, 0, 0.88) 91%, rgba(0, 0, 0, 0.30) 97%, transparent 100%);
-    mask-image: radial-gradient(ellipse 52% 49% at 50% 50%, #000 84%, rgba(0, 0, 0, 0.88) 91%, rgba(0, 0, 0, 0.30) 97%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 56% 54% at 50% 50%, #000 92%, transparent 100%);
+    mask-image: radial-gradient(ellipse 56% 54% at 50% 50%, #000 92%, transparent 100%);
 }
 
 .mascot-hero-fallback,
@@ -5950,6 +5950,15 @@ html {
     pointer-events: none;
     user-select: none;
     -webkit-user-drag: none;
+}
+
+.mascot-hero-fallback {
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+.hero-mascot-stage.is-playing .mascot-hero-fallback {
+    opacity: 0;
 }
 
 .mascot-hero-video {
@@ -6709,6 +6718,12 @@ html {
     min-height: 100svh;
     max-height: none !important;
     scroll-snap-align: none !important;
+    z-index: auto !important;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
 }
 
 .hero-eyebrow {
